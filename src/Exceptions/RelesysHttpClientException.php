@@ -8,13 +8,14 @@ use Getsno\Relesys\HttpClient\FailedRequest;
 
 class RelesysHttpClientException extends RelesysException
 {
-    public readonly FailedRequest $failedRequest;
+    /** Null when the failure happened while requesting the access token. */
+    public readonly ?FailedRequest $failedRequest;
 
     public function __construct(
         $message = '',
         $code = 0,
-        Throwable $previous = null,
-        FailedRequest $failedRequest = null,
+        ?Throwable $previous = null,
+        ?FailedRequest $failedRequest = null,
     ) {
         parent::__construct($message, $code, $previous);
 
